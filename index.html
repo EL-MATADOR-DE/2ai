@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Quickfire — A little quiz, a lot of fun</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="questions.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Quickfire home">
+          <span class="brand-mark" aria-hidden="true">Q<span class="brand-spark">✦</span></span>
+          <span>quickfire<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-note">A fresh challenge for your brain</span>
+      </header>
+
+      <main class="main-content">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> THE DAILY BRAIN BREAK</p>
+          <h1>Think fast.<br /><span>Have fun.</span></h1>
+          <p class="intro-copy">A few questions, a little pressure, and a chance to surprise yourself. Ready when you are.</p>
+          <div class="intro-detail" aria-hidden="true">
+            <span class="detail-star">✳</span>
+            <span>One question at a time.<br />You’ve got this.</span>
+          </div>
+        </div>
+
+        <section class="quiz-card" aria-labelledby="quiz-heading">
+          <div class="card-topline">
+            <div>
+              <p class="card-overline">LET'S PLAY</p>
+              <h2 id="quiz-heading">The quick quiz</h2>
+            </div>
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span> IN PROGRESS</span>
+          </div>
+
+          <div class="stats-row" aria-label="Quiz status">
+            <div class="stat">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span class="stat-label">TIME LEFT</span>
+              <strong id="timer" class="stat-value" aria-live="off">00:30</strong>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat">
+              <span class="stat-icon stat-icon-score" aria-hidden="true">✦</span>
+              <span class="stat-label">YOUR SCORE</span>
+              <strong id="score" class="stat-value" aria-live="polite">0</strong>
+            </div>
+          </div>
+
+          <div class="progress-heading">
+            <span>YOUR PROGRESS</span>
+            <span>KEEP GOING <span aria-hidden="true">↗</span></span>
+          </div>
+          <div class="progress-track" aria-label="Quiz progress">
+            <div id="progress" class="progress-fill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Questions completed"></div>
+          </div>
+
+          <div class="question-area">
+            <p class="question-kicker">QUESTION</p>
+            <h3 id="question" aria-live="polite">Which answer will you choose?</h3>
+            <p class="answer-hint">Choose one answer below</p>
+            <div id="answers" class="answers" role="group" aria-label="Answer choices">
+              <button class="answer-button" type="button">Answer A</button>
+              <button class="answer-button" type="button">Answer B</button>
+              <button class="answer-button" type="button">Answer C</button>
+              <button class="answer-button" type="button">Answer D</button>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button id="restart" class="restart-button" type="button"><span aria-hidden="true">↺</span> Restart quiz</button>
+            <button id="next" class="next-button" type="button">Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">A little curiosity goes a long way. <span aria-hidden="true">✦</span></footer>
+    </div>
+  </body>
+</html>

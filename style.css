@@ -21,6 +21,7 @@ body {
 }
 
 button { font: inherit; }
+[hidden] { display: none !important; }
 
 .page-shell {
   display: flex;

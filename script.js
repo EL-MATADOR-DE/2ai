@@ -203,7 +203,6 @@
 
     const formatScore = createFormatter(scoreEl, "score");
     const formatTimer = createFormatter(timerEl, "timer");
-    const formatProgress = createFormatter(progressEl, "progress");
 
     const nextVisibility = captureVisibility(nextEl);
     const restartVisibility = captureVisibility(restartEl);
@@ -231,8 +230,11 @@
 
     function updateProgressDisplay() {
       if (progressEl) {
-        const displayNumber = Math.min(currentIndex + 1, quizQuestions.length);
-        progressEl.textContent = formatProgress(displayNumber, quizQuestions.length);
+        const completed = Math.min(currentIndex, quizQuestions.length);
+        const percentage = Math.round((completed / quizQuestions.length) * 100);
+        progressEl.style.width = `${percentage}%`;
+        progressEl.setAttribute("aria-valuenow", String(percentage));
+        progressEl.setAttribute("aria-valuetext", `${completed} of ${quizQuestions.length} questions completed`);
       }
     }
 
@@ -331,7 +333,7 @@
       currentQuestion.answers.forEach(function (answerText, idx) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "answer-btn";
+        button.className = "answer-button";
         button.textContent = answerText;
         button.dataset.index = String(idx);
         button.setAttribute("aria-pressed", "false");
@@ -378,7 +380,9 @@
       updateTimerDisplay();
       updateScoreDisplay();
       if (progressEl) {
-        progressEl.textContent = formatProgress(total, total);
+        progressEl.style.width = "100%";
+        progressEl.setAttribute("aria-valuenow", "100");
+        progressEl.setAttribute("aria-valuetext", `${total} of ${total} questions completed`);
       }
 
       if (nextEl) {
